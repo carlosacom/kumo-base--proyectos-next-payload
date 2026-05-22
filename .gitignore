@@ -31,6 +31,10 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# local SQLite databases
+*.db
+*.db-journal
+
 # vercel
 .vercel
 

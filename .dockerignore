@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.env
+.env*.local
+*.db
+*.db-journal
+media
+coverage
+test-results
+playwright-report
+.next
+dist
+.pnp
+.yarn
+.pnpm-store
