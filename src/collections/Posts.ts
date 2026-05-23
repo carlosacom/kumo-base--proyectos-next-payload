@@ -1,12 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
 import { adminOrEditor, publicRead } from '../access'
-import { Hero } from '../blocks/Hero'
-import { CTAWhatsApp } from '../blocks/CTAWhatsApp'
-import { TextWithImage } from '../blocks/TextWithImage'
-import { Features } from '../blocks/Features'
-import { Gallery } from '../blocks/Gallery'
-import { FAQ } from '../blocks/FAQ'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 
@@ -57,31 +51,8 @@ export const Posts: CollectionConfig = {
     },
     {
       name: 'content',
-      type: 'blocks',
+      type: 'richText',
       label: 'Contenido',
-      blocks: [
-        {
-          slug: 'rich-text',
-          labels: {
-            singular: 'Texto enriquecido',
-            plural: 'Texto enriquecido',
-          },
-          fields: [
-            {
-              name: 'richText',
-              type: 'richText',
-              label: 'Contenido',
-              required: true,
-            },
-          ],
-        },
-        Hero,
-        TextWithImage,
-        CTAWhatsApp,
-        Features,
-        Gallery,
-        FAQ,
-      ],
     },
     {
       name: 'categories',

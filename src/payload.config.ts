@@ -8,7 +8,6 @@ import sharp from 'sharp'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
-import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Categories } from './collections/Categories'
 import { Redirects } from './collections/Redirects'
@@ -27,7 +26,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages, Posts, Categories, Redirects],
+  collections: [Users, Media, Posts, Categories, Redirects],
   globals: [SiteSettings, ContactInfo, Header, Footer],
   editor: lexicalEditor(),
   i18n: {
@@ -44,4 +43,10 @@ export default buildConfig({
   }),
   sharp,
   plugins: [],
+  bin: [
+    {
+      scriptPath: path.resolve(dirname, '../scripts/seed.ts'),
+      key: 'seed',
+    },
+  ],
 })

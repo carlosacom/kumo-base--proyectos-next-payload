@@ -1,18 +1,30 @@
 import React from 'react'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+
+import { Header } from '@/components/Header'
+import { Footer } from '@/components/Footer'
 import './styles.css'
 
-export const metadata = {
-  description: 'A blank template using Payload in a Next.js app.',
-  title: 'Payload Blank Template',
+export async function generateMetadata() {
+  const payload = await getPayload({ config })
+  const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+
+  return {
+    title: settings.siteName || 'Mi Sitio Web',
+    description: settings.siteDescription || '',
+  }
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en">
+    <html lang="es">
       <body>
-        <main>{children}</main>
+        <Header />
+        <main className="main-content">{children}</main>
+        <Footer />
       </body>
     </html>
   )

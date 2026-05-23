@@ -69,7 +69,6 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
-    pages: Page;
     posts: Post;
     categories: Category;
     redirects: Redirect;
@@ -82,7 +81,6 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
-    pages: PagesSelect<false> | PagesSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -189,138 +187,6 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages".
- */
-export interface Page {
-  id: number;
-  title: string;
-  slug?: string | null;
-  blocks?:
-    | (
-        | {
-            title: string;
-            subtitle?: string | null;
-            backgroundImage?: (number | null) | Media;
-            cta?: {
-              label?: string | null;
-              type?: ('whatsapp' | 'phone' | 'internal' | 'external') | null;
-              link?: string | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'hero';
-          }
-        | {
-            layout?: ('text-left' | 'image-left') | null;
-            title: string;
-            content?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            image: number | Media;
-            cta?: {
-              label?: string | null;
-              type?: ('whatsapp' | 'internal' | 'external') | null;
-              link?: string | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text-with-image';
-          }
-        | {
-            title: string;
-            description?: string | null;
-            buttonText?: string | null;
-            /**
-             * Mensaje que se envia automaticamente al abrir WhatsApp
-             */
-            message?: string | null;
-            style?: ('primary' | 'outline' | 'floating') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'cta-whatsapp';
-          }
-        | {
-            title?: string | null;
-            description?: string | null;
-            items: {
-              icon?:
-                | ('star' | 'heart' | 'check' | 'lightning' | 'shield' | 'chart' | 'globe' | 'user' | 'custom')
-                | null;
-              iconUrl?: string | null;
-              title: string;
-              description?: string | null;
-              id?: string | null;
-            }[];
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'features';
-          }
-        | {
-            title?: string | null;
-            images: {
-              image: number | Media;
-              caption?: string | null;
-              id?: string | null;
-            }[];
-            columns?: ('2' | '3' | '4') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'gallery';
-          }
-        | {
-            title?: string | null;
-            items: {
-              question: string;
-              answer: {
-                root: {
-                  type: string;
-                  children: {
-                    type: any;
-                    version: number;
-                    [k: string]: unknown;
-                  }[];
-                  direction: ('ltr' | 'rtl') | null;
-                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                  indent: number;
-                  version: number;
-                };
-                [k: string]: unknown;
-              };
-              id?: string | null;
-            }[];
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'faq';
-          }
-      )[]
-    | null;
-  meta?: {
-    title?: string | null;
-    description?: string | null;
-    /**
-     * Imagen que se muestra al compartir en redes sociales
-     */
-    image?: (number | null) | Media;
-  };
-  publishedAt?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
@@ -332,137 +198,21 @@ export interface Post {
    */
   excerpt?: string | null;
   featuredImage?: (number | null) | Media;
-  content?:
-    | (
-        | {
-            richText: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'rich-text';
-          }
-        | {
-            title: string;
-            subtitle?: string | null;
-            backgroundImage?: (number | null) | Media;
-            cta?: {
-              label?: string | null;
-              type?: ('whatsapp' | 'phone' | 'internal' | 'external') | null;
-              link?: string | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'hero';
-          }
-        | {
-            layout?: ('text-left' | 'image-left') | null;
-            title: string;
-            content?: {
-              root: {
-                type: string;
-                children: {
-                  type: any;
-                  version: number;
-                  [k: string]: unknown;
-                }[];
-                direction: ('ltr' | 'rtl') | null;
-                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                indent: number;
-                version: number;
-              };
-              [k: string]: unknown;
-            } | null;
-            image: number | Media;
-            cta?: {
-              label?: string | null;
-              type?: ('whatsapp' | 'internal' | 'external') | null;
-              link?: string | null;
-            };
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'text-with-image';
-          }
-        | {
-            title: string;
-            description?: string | null;
-            buttonText?: string | null;
-            /**
-             * Mensaje que se envia automaticamente al abrir WhatsApp
-             */
-            message?: string | null;
-            style?: ('primary' | 'outline' | 'floating') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'cta-whatsapp';
-          }
-        | {
-            title?: string | null;
-            description?: string | null;
-            items: {
-              icon?:
-                | ('star' | 'heart' | 'check' | 'lightning' | 'shield' | 'chart' | 'globe' | 'user' | 'custom')
-                | null;
-              iconUrl?: string | null;
-              title: string;
-              description?: string | null;
-              id?: string | null;
-            }[];
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'features';
-          }
-        | {
-            title?: string | null;
-            images: {
-              image: number | Media;
-              caption?: string | null;
-              id?: string | null;
-            }[];
-            columns?: ('2' | '3' | '4') | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'gallery';
-          }
-        | {
-            title?: string | null;
-            items: {
-              question: string;
-              answer: {
-                root: {
-                  type: string;
-                  children: {
-                    type: any;
-                    version: number;
-                    [k: string]: unknown;
-                  }[];
-                  direction: ('ltr' | 'rtl') | null;
-                  format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-                  indent: number;
-                  version: number;
-                };
-                [k: string]: unknown;
-              };
-              id?: string | null;
-            }[];
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'faq';
-          }
-      )[]
-    | null;
+  content?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
   categories?: (number | Category)[] | null;
   author?: (number | null) | User;
   publishedAt?: string | null;
@@ -538,10 +288,6 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
-      } | null)
-    | ({
-        relationTo: 'pages';
-        value: number | Page;
       } | null)
     | ({
         relationTo: 'posts';
@@ -641,119 +387,6 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "pages_select".
- */
-export interface PagesSelect<T extends boolean = true> {
-  title?: T;
-  slug?: T;
-  blocks?:
-    | T
-    | {
-        hero?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              backgroundImage?: T;
-              cta?:
-                | T
-                | {
-                    label?: T;
-                    type?: T;
-                    link?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'text-with-image'?:
-          | T
-          | {
-              layout?: T;
-              title?: T;
-              content?: T;
-              image?: T;
-              cta?:
-                | T
-                | {
-                    label?: T;
-                    type?: T;
-                    link?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'cta-whatsapp'?:
-          | T
-          | {
-              title?: T;
-              description?: T;
-              buttonText?: T;
-              message?: T;
-              style?: T;
-              id?: T;
-              blockName?: T;
-            };
-        features?:
-          | T
-          | {
-              title?: T;
-              description?: T;
-              items?:
-                | T
-                | {
-                    icon?: T;
-                    iconUrl?: T;
-                    title?: T;
-                    description?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        gallery?:
-          | T
-          | {
-              title?: T;
-              images?:
-                | T
-                | {
-                    image?: T;
-                    caption?: T;
-                    id?: T;
-                  };
-              columns?: T;
-              id?: T;
-              blockName?: T;
-            };
-        faq?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    question?: T;
-                    answer?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-      };
-  meta?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        image?: T;
-      };
-  publishedAt?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  _status?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
@@ -761,107 +394,7 @@ export interface PostsSelect<T extends boolean = true> {
   slug?: T;
   excerpt?: T;
   featuredImage?: T;
-  content?:
-    | T
-    | {
-        'rich-text'?:
-          | T
-          | {
-              richText?: T;
-              id?: T;
-              blockName?: T;
-            };
-        hero?:
-          | T
-          | {
-              title?: T;
-              subtitle?: T;
-              backgroundImage?: T;
-              cta?:
-                | T
-                | {
-                    label?: T;
-                    type?: T;
-                    link?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'text-with-image'?:
-          | T
-          | {
-              layout?: T;
-              title?: T;
-              content?: T;
-              image?: T;
-              cta?:
-                | T
-                | {
-                    label?: T;
-                    type?: T;
-                    link?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        'cta-whatsapp'?:
-          | T
-          | {
-              title?: T;
-              description?: T;
-              buttonText?: T;
-              message?: T;
-              style?: T;
-              id?: T;
-              blockName?: T;
-            };
-        features?:
-          | T
-          | {
-              title?: T;
-              description?: T;
-              items?:
-                | T
-                | {
-                    icon?: T;
-                    iconUrl?: T;
-                    title?: T;
-                    description?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-        gallery?:
-          | T
-          | {
-              title?: T;
-              images?:
-                | T
-                | {
-                    image?: T;
-                    caption?: T;
-                    id?: T;
-                  };
-              columns?: T;
-              id?: T;
-              blockName?: T;
-            };
-        faq?:
-          | T
-          | {
-              title?: T;
-              items?:
-                | T
-                | {
-                    question?: T;
-                    answer?: T;
-                    id?: T;
-                  };
-              id?: T;
-              blockName?: T;
-            };
-      };
+  content?: T;
   categories?: T;
   author?: T;
   publishedAt?: T;
@@ -1009,19 +542,6 @@ export interface Header {
  */
 export interface Footer {
   id: number;
-  columns?:
-    | {
-        title: string;
-        links?:
-          | {
-              label: string;
-              url: string;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
   copyright?: string | null;
   showSocialLinks?: boolean | null;
   updatedAt?: string | null;
@@ -1088,19 +608,6 @@ export interface HeaderSelect<T extends boolean = true> {
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  columns?:
-    | T
-    | {
-        title?: T;
-        links?:
-          | T
-          | {
-              label?: T;
-              url?: T;
-              id?: T;
-            };
-        id?: T;
-      };
   copyright?: T;
   showSocialLinks?: T;
   updatedAt?: T;
